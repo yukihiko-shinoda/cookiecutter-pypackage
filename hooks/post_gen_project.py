@@ -1,4 +1,5 @@
-# Copyright (c) 2013-2026 Audrey Roy Greenfeld, Yukihiko Shinoda and individual contributors.
+# Copyright (c) 2013-2026 Audrey Roy Greenfeld, Yukihiko Shinoda
+# and individual contributors.
 """Post hook of generating project."""
 
 import os
@@ -20,7 +21,7 @@ def remove_directory(directory: Path) -> None:
 
 
 def prepare_license(key_license: str) -> None:
-    """Prepares license file."""
+    """Prepare license file."""
     license_file = {
         "MIT": "mit.txt",
         "GPL-3.0-or-later": "gpl3.0_github.txt",

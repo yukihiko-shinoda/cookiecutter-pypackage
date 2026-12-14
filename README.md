@@ -16,7 +16,7 @@ This template focus following:
 - Dependency tracking using [uv]
 - Linting provided by both [pylint], [flake8], [mypy] [executed by GitHub Actions]
 - Formatting provided by [Ruff] [docformetter] [checked by GitHub Actions]
-- Analyzing complexity and maintainability provided by [radon], [xenon] [checked by GitHub Actions]
+- Analyzing complexity provided by [mccabe] rule of [Ruff] (max complexity: 5) [checked by GitHub Actions]
 - All development tasks (lint, format, analyze, test, etc) excluding deployment wrapped up in a python CLI by [invoke]
 - Omit documentation workflows
   since this project targets early stages of development.
@@ -109,8 +109,7 @@ Add your package dependencies to your `pyproject.toml` with `uv install`.
 [pylint]: https://www.pylint.org/
 [flake8]: https://pypi.org/project/flake8/
 [mypy]: http://mypy-lang.org/
-[radon]: https://radon.readthedocs.io/en/latest/
-[xenon]: https://pypi.org/project/xenon/
+[mccabe]: https://docs.astral.sh/ruff/rules/complex-structure/
 [invoke]: http://www.pyinvoke.org/
 [Qlty]: https://qlty.sh/
 [PyPi]: https://pypi.python.org/pypi
