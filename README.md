@@ -90,10 +90,23 @@ Open Qlty again and click \[Projects\] tab -> Click \[Add project\] -> Click \[A
 
 3\.
 
+Enable [CodeQL default setup] on your created repository
+(requires a public repository, or GitHub Code Security for a private one).
+
+3-1\.
+
+Open your created repository on GitHub and click \[Settings\] tab -> \[Advanced Security\] in the sidebar.
+
+3-2\.
+
+Click \[Set up\] on the right of \[CodeQL analysis\] -> \[Default\] -> \[Enable CodeQL\].
+
+4\.
+
 Issue API token at [PyPI] and register into secret of your GitHub repository
 as name `pypi_password`
 
-4\.
+5\.
 
 Create tag `v[0-9]+.[0-9]+.[0-9]+` and push to GitHub repository
 to deploy into [PyPI].
@@ -112,5 +125,6 @@ Add your package dependencies to your `pyproject.toml` with `uv install`.
 [mccabe]: https://docs.astral.sh/ruff/rules/complex-structure/
 [invoke]: http://www.pyinvoke.org/
 [Qlty]: https://qlty.sh/
+[CodeQL default setup]: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
 [PyPi]: https://pypi.python.org/pypi
 [Prompts]: docs/prompts.md
