@@ -71,7 +71,7 @@ class ArgparseCliRunnerCore:
         capsys: pytest.CaptureFixture[str],
         runner: CliRunner,
     ) -> Result:
-        """Invokes command."""
+        """Invoke command."""
         try:
             self.return_value = cli()
         except SystemExit as error:
@@ -100,7 +100,7 @@ class ArgparseCliRunnerCore:
         )
 
     def set_properties(self, error: SystemExit) -> None:
-        """Sets properties from SystemExit."""
+        """Set properties from SystemExit."""
         e_code = cast("int | Any | None", error.code)
 
         if e_code is None:

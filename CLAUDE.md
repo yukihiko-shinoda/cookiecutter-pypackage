@@ -101,5 +101,5 @@ Generated projects enforce strict code quality with:
 - Type checking with mypy in strict mode
 - Comprehensive linting rules via ruff with "ALL" rules enabled
 - Security analysis with bandit and semgrep
-- Code complexity analysis with radon and xenon
+- Code complexity analysis with the mccabe rule of Ruff (max complexity: 5)
 - Import sorting with single-line imports (compatible with flake8-hacking)

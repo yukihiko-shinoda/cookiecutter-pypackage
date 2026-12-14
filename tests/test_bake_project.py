@@ -1,9 +1,10 @@
-# Copyright (c) 2013-2026 Audrey Roy Greenfeld, Yukihiko Shinoda and individual contributors.
+# Copyright (c) 2013-2026 Audrey Roy Greenfeld, Yukihiko Shinoda
+# and individual contributors.
 """Implements tests."""
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import importlib
 import os
 import sys
@@ -100,7 +101,7 @@ def run_inside_dir(commands: list[str], dirpath: str) -> None:
 def test_year_compute_in_license_file(baked_in_temp_dir: Result) -> None:
     """License file should contains year string."""
     license_file_path = baked_in_temp_dir.project_path / "LICENSE"
-    now = datetime.datetime.now(tz=datetime.timezone.utc).astimezone()
+    now = dt.datetime.now(tz=dt.timezone.utc).astimezone()
     assert str(now.year) in license_file_path.read_text()
 
 
@@ -278,7 +279,7 @@ def test_bake_selecting_license(
     ).read_text(encoding="utf-8")
     actual_license_file = baked_in_temp_dir.project_path / "LICENSE"
     expect_license_file = resource_path_root / "license" / (file_name_expected + ".txt")
-    current_timezone = datetime.datetime.now(tz=datetime.timezone.utc).astimezone()
+    current_timezone = dt.datetime.now(tz=dt.timezone.utc).astimezone()
     current_year = str(current_timezone.year)
     actual_license_text = actual_license_file.read_text().replace("\r\n", "\n")
     expect_license_text = expect_license_file.read_text().replace("2020", current_year)
@@ -501,7 +502,7 @@ def check_bake_with_console_script_cli(
 
 
 def create_module_type(module_name: str, module_path: Path) -> ModuleType:
-    """Creates Module type to call it from Python code."""
+    """Create Module type to call it from Python code."""
     # noinspection PyUnresolvedReferences
     spec = importlib.util.spec_from_file_location(module_name, module_path)
     if not isinstance(spec, ModuleSpec):
@@ -553,6 +554,25 @@ def test_bake_with_hyphenated_pypi_distribution_name(cookies: Cookies) -> None:
     assert "pypi.org/project/python-boilerplate/" in readme
 
 
+@pytest.mark.parametrize(
+    ("line_length", "expected"),
+    [("79", 72), ("88", 80), ("100", 91), ("119", 109)],
+)
+def test_bake_flake8_max_line_length(
+    cookies: Cookies,
+    line_length: str,
+    expected: int,
+) -> None:
+    """B950 should allow exactly the configured line length."""
+    context = {"python_code_max_length_per_line": line_length}
+    result = cookies.bake(extra_context=context)
+    if result.exit_code:
+        raise AssertionError(result.exception) from result.exception
+    pyproject_toml = (result.project_path / "pyproject.toml").read_text("utf-8")
+    assert f"\nmax_line_length = {expected}\n" in pyproject_toml
+    assert int(expected * 1.1) == int(line_length)
+
+
 def test_bake_with_invalid_pypi_distribution_name(cookies: Cookies) -> None:
     """Should abort generation when the PyPI distribution name is invalid."""
     context = {"pypi_distribution_name": "invalid name!"}
@@ -564,8 +584,10 @@ def test_bake_with_invalid_pypi_distribution_name(cookies: Cookies) -> None:
 @pytest.mark.skipif(
     sys.platform == "win32",
     reason=(
-        "Currently, there are no way to avoid PermissionError: [WinError 5] when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
-        "- hardlinking dependencies causes issues when trying to delete a `.venv` via python on Windows · Issue #7918 · astral-sh/uv"
+        "Currently, there are no way to avoid PermissionError: [WinError 5] "
+        "when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
+        "- hardlinking dependencies causes issues when trying to delete a `.venv` "
+        "via python on Windows · Issue #7918 · astral-sh/uv"
         "  https://github.com/astral-sh/uv/issues/7918"
     ),
 )
@@ -583,8 +605,10 @@ def test_bake_and_run_invoke_tests(baked_in_temp_dir: Result) -> None:
 @pytest.mark.skipif(
     sys.platform == "win32",
     reason=(
-        "Currently, there are no way to avoid PermissionError: [WinError 5] when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
-        "- hardlinking dependencies causes issues when trying to delete a `.venv` via python on Windows · Issue #7918 · astral-sh/uv"
+        "Currently, there are no way to avoid PermissionError: [WinError 5] "
+        "when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
+        "- hardlinking dependencies causes issues when trying to delete a `.venv` "
+        "via python on Windows · Issue #7918 · astral-sh/uv"
         "  https://github.com/astral-sh/uv/issues/7918"
     ),
 )
@@ -601,8 +625,10 @@ def test_bake_and_run_invoke_style(baked_in_temp_dir: Result) -> None:
 @pytest.mark.skipif(
     sys.platform == "win32",
     reason=(
-        "Currently, there are no way to avoid PermissionError: [WinError 5] when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
-        "- hardlinking dependencies causes issues when trying to delete a `.venv` via python on Windows · Issue #7918 · astral-sh/uv"
+        "Currently, there are no way to avoid PermissionError: [WinError 5] "
+        "when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
+        "- hardlinking dependencies causes issues when trying to delete a `.venv` "
+        "via python on Windows · Issue #7918 · astral-sh/uv"
         "  https://github.com/astral-sh/uv/issues/7918"
     ),
 )
@@ -619,8 +645,10 @@ def test_bake_and_run_invoke_lint(baked_in_temp_dir: Result) -> None:
 @pytest.mark.skipif(
     sys.platform == "win32",
     reason=(
-        "Currently, there are no way to avoid PermissionError: [WinError 5] when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
-        "- hardlinking dependencies causes issues when trying to delete a `.venv` via python on Windows · Issue #7918 · astral-sh/uv"
+        "Currently, there are no way to avoid PermissionError: [WinError 5] "
+        "when remove md.cp313-win_amd64.pyd in teardown step of pytest:"
+        "- hardlinking dependencies causes issues when trying to delete a `.venv` "
+        "via python on Windows · Issue #7918 · astral-sh/uv"
         "  https://github.com/astral-sh/uv/issues/7918"
     ),
 )
