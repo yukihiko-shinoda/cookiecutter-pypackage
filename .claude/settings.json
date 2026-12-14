@@ -19,11 +19,6 @@
       "Bash(uv run invoke test*)",
       "Edit(tests/**)",
       "Edit({{cookiecutter.github_repository_name}}/**)"
-    ],
-    "deny": [
-      "Bash(git commit*)",
-      "Bash(git push*)",
-      "Bash(rm*)"
     ]
   },
   "sandbox": {
