@@ -103,10 +103,38 @@ Click \[Set up\] on the right of \[CodeQL analysis\] -> \[Default\] -> \[Enable 
 
 4\.
 
+Set up [Dependabot auto-merge] on your created repository.
+
+4-1\.
+
+Click \[Settings\] tab -> \[General\],
+then check \[Allow merge commits\] and \[Allow auto-merge\].
+
+4-2\.
+
+Click \[Settings\] tab -> \[Rules\] -> \[Rulesets\], then create an active branch ruleset for the default branch
+which requires the status check `all-green` and requires branches to be up to date before merging.
+
+Complete this step before the following steps.
+Without required status checks, pull requests are merged immediately without waiting for CI.
+
+4-3\.
+
+Install the GitHub App for auto-merge on your created repository.
+If you don't have it yet, see [Dependabot auto-merge] to create one.
+
+4-4\.
+
+Click \[Settings\] tab -> \[Secrets and variables\] -> \[Dependabot\],
+then register `AUTO_MERGE_APP_CLIENT_ID` and `AUTO_MERGE_APP_PRIVATE_KEY`
+(Dependabot can't read the secrets for Actions).
+
+5\.
+
 Issue API token at [PyPI] and register into secret of your GitHub repository
 as name `pypi_password`
 
-5\.
+6\.
 
 Create tag `v[0-9]+.[0-9]+.[0-9]+` and push to GitHub repository
 to deploy into [PyPI].
@@ -126,5 +154,6 @@ Add your package dependencies to your `pyproject.toml` with `uv install`.
 [invoke]: http://www.pyinvoke.org/
 [Qlty]: https://qlty.sh/
 [CodeQL default setup]: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+[Dependabot auto-merge]: https://github.com/yukihiko-shinoda/reusable-workflow-dependabot-auto-merge#quickstart
 [PyPi]: https://pypi.python.org/pypi
 [Prompts]: docs/prompts.md
