@@ -1,7 +1,7 @@
 # {{ cookiecutter.project_name }}
 
 [![Test](https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}/workflows/Test/badge.svg)](https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}/actions?query=workflow%3ATest)
-[![CodeQL](https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}/workflows/CodeQL/badge.svg)](https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}/actions?query=workflow%3ACodeQL)
+[![CodeQL](https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}/actions/workflows/github-code-scanning/codeql)
 [![Code Coverage](https://qlty.sh/gh/{{ cookiecutter.github_username }}/projects/{{ cookiecutter.github_repository_name }}/coverage.svg)](https://qlty.sh/gh/{{ cookiecutter.github_username }}/projects/{{ cookiecutter.github_repository_name }})
 [![Maintainability](https://qlty.sh/gh/{{ cookiecutter.github_username }}/projects/{{ cookiecutter.github_repository_name }}/maintainability.svg)](https://qlty.sh/gh/{{ cookiecutter.github_username }}/projects/{{ cookiecutter.github_repository_name }})
 [![Dependabot](https://flat.badgen.net/github/dependabot/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}?icon=dependabot)](https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.github_repository_name }}/security/dependabot)
