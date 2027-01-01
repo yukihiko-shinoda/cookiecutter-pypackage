@@ -1,10 +1,13 @@
 on:
   push:
     branches:
-      # Only list protected branches, since code pushed to them can read PERSONAL_TOKEN
       - main
+permissions:
+  contents: read
+# Building runs third-party packages, so the deploy key is only given to a separate job
+# that doesn't check out, install, or build anything.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -16,9 +19,23 @@ jobs:
       # @see https://github.com/mkdocs/mkdocs/pull/1134#issuecomment-352904668
       - run: cp -fp README.md docs/index.md
       - run: uv run mkdocs build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: site
+          path: ./site
+          if-no-files-found: error
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: docs
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: site
+          path: ./site
       - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453  # v4.1.0
         with:
-          personal_token: ${{ secrets.PERSONAL_TOKEN }}
+          deploy_key: ${{ secrets.DOCS_DEPLOY_KEY }}
           external_repository: yukihiko-shinoda/docs-cookiecutter-pypackage
           publish_branch: master
           publish_dir: ./site
