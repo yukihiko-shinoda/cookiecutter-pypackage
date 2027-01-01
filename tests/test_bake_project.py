@@ -469,7 +469,6 @@ def test_bake_with_console_script_cli(cookies: Cookies) -> None:
 
 def test_bake_with_argparse_console_script_cli(
     cookies: Cookies,
-    capsys: pytest.CaptureFixture[str],
     mocker: MockerFixture,
 ) -> None:
     """Command line of argparse output should includes appropriate string."""
@@ -477,7 +476,7 @@ def test_bake_with_argparse_console_script_cli(
     check_bake_with_console_script_cli(
         "Argparse",
         cookies,
-        ArgparseCliRunner(capsys, mocker),
+        ArgparseCliRunner(mocker),
         help_message,
     )
 
