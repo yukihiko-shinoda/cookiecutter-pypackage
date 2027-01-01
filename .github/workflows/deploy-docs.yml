@@ -1,7 +1,7 @@
 on:
   push:
     branches:
-      - master
+      # Only list protected branches, since code pushed to them can read PERSONAL_TOKEN
       - master-yukihiko-shinoda
 jobs:
   deploy:
