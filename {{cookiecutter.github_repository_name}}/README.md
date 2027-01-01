@@ -30,4 +30,4 @@
 This package was created with [Cookiecutter] and the [yukihiko-shinoda/cookiecutter-pypackage] project template.
 
 [Cookiecutter]: https://github.com/audreyr/cookiecutter
-[yukihiko-shinoda/cookiecutter-pypackage]: https://github.com/audreyr/cookiecutter-pypackage
+[yukihiko-shinoda/cookiecutter-pypackage]: https://github.com/yukihiko-shinoda/cookiecutter-pypackage

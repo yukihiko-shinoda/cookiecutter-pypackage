@@ -63,9 +63,9 @@ dependencies = [
 ]
 
 [project.urls]
-homepage = "https://github.com/briggySmalls/cookiecutter-pypackage"
+homepage = "https://github.com/yukihiko-shinoda/cookiecutter-pypackage"
 # documentation = "https://readthedocs.org"
-repository = "https://github.com/briggySmalls/cookiecutter-pypackage"
+repository = "https://github.com/yukihiko-shinoda/cookiecutter-pypackage"
 # changelog = "https://github.com/me/spam/blob/master/CHANGELOG.md"
 
 [tool.bandit.assert_used]
