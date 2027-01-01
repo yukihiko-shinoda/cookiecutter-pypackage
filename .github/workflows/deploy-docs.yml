@@ -2,7 +2,7 @@ on:
   push:
     branches:
       # Only list protected branches, since code pushed to them can read PERSONAL_TOKEN
-      - master-yukihiko-shinoda
+      - main
 jobs:
   deploy:
     runs-on: ubuntu-latest

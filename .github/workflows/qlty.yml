@@ -1,7 +1,7 @@
 on:
   push:
     branches:
-      - master-yukihiko-shinoda
+      - main
 # For OIDC token exchange with Qlty:
 # - Configuring OpenID Connect in cloud providers - GitHub Docs
 #   https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers#adding-permissions-settings

@@ -42,7 +42,7 @@ pip install -U cookiecutter
 Generate a Python package project:
 
 ```console
-cookiecutter https://github.com/yukihiko-shinoda/cookiecutter-pypackage.git --checkout master-yukihiko-shinoda
+cookiecutter https://github.com/yukihiko-shinoda/cookiecutter-pypackage.git
 ```
 
 Then, you will interactively prompt some choices of templated values,
