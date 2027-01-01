@@ -23,9 +23,6 @@ version = "{{ cookiecutter.version }}"
 description = "{{ cookiecutter.project_short_description }}"
 readme = "README.md"
 requires-python = ">=3.7"
-{%- if cookiecutter.open_source_license in license_classifiers %}
-license = {file = "LICENSE"}
-{%- endif %}
 keywords = ["{{ cookiecutter.pypi_distribution_name }}"]
 authors = [
     {name = "{{ cookiecutter.full_name.replace('\"', '\\\"') }}", email = "{{ cookiecutter.email }}"},
@@ -33,6 +30,10 @@ authors = [
 maintainers = [
     {name = "{{ cookiecutter.full_name.replace('\"', '\\\"') }}", email = "{{ cookiecutter.email }}"},
 ]
+{%- if cookiecutter.open_source_license in license_classifiers %}
+# project.license is omitted on purpose: the SPDX expression form needs setuptools>=77.0.0,
+# which can't run on Python 3.7 / 3.8. Migrate to the SPDX expression when dropping them.
+{%- endif %}
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
