@@ -4,7 +4,7 @@ dev = [
     # To test baked cli.py
     # 2025-06-15: Since the latest Semgrep depends on click<8.2.dev0,
     # otherwise too legacy version of click is installed and it can't run in Windows.
-    "click<8.2.0",
+    "click<8.6.0",
     "invokelint[basic]>=0.23.0",
     # To enable 2 spaces indent list in mkdocs
     "mdx-truly-sane-lists",
