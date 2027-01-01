@@ -1,5 +1,5 @@
 site_name: Cookiecutter PyPackage
-site_description: Cookiecutter template for a Python package, forked from audreyr/cookiecutter-pypackage.
+site_description: Cookiecutter template for a Python package, forked from briggySmalls/cookiecutter-pypackage.
 nav:
   # index.md is copied when build.
   # @see .github/workflows/deploy-docs.yml
